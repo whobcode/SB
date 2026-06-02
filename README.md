@@ -1,43 +1,35 @@
-# Script Browser
+# Script Browser (SB)
 
-**Category**: Web Frontend
+A searchable web catalog of the [`Python-Scripts`](https://github.com/whobcode/Python-Scripts) repo,
+running on Cloudflare Workers (TypeScript + Hono + Workers AI). Lists every `.py` file live from the
+GitHub API, lets you read source in-browser, and offers natural-language AI search over the catalog.
 
-An interactive web catalog for browsing, searching, and discovering Python scripts with AI-powered recommendations.
+## Features
+- Live file listing grouped by directory (GitHub trees API)
+- Click to view raw source (proxied through the Worker)
+- Instant name filter + AI semantic search ("scripts that resize images")
+- Point it at any repo via the `SCRIPTS_REPO` var
 
-## Features (Planned)
-- Browse scripts by category (social, util, data, crypto, etc.)
-- Full-text search with AI semantic matching
-- Script similarity recommendations
-- Usage examples and documentation viewer
-- Contribution tracking and statistics
-- Code preview with syntax highlighting
-
-## Tech Stack
-- React/Vue + Tailwind CSS
-- Cloudflare Vectorize for semantic search
-- Workers AI for recommendations
-- Prism.js for syntax highlighting
-
-## Getting Started
-
+## Run
 ```bash
 npm install
 npm run dev
 ```
+Optional: `wrangler secret put GITHUB_TOKEN` to raise the GitHub API rate limit (60→5000/hr).
 
-## Project Structure
-
-```
-SB/
-├── src/
-│   ├── components/     # UI components
-│   └── data/           # Script metadata
-├── data/
-│   └── scripts.json    # Script catalog
-├── public/
-└── package.json
+## Deploy
+```bash
+npm run deploy
 ```
 
-## License
+## API
+- `GET  /api/scripts`        list `.py` files
+- `GET  /api/raw?url=..`     proxy raw source
+- `POST /api/search` `{query}` → AI-ranked matches
 
-MIT
+## Config
+- `SCRIPTS_REPO` var (default `whobcode/Python-Scripts`)
+- `GITHUB_TOKEN` secret (optional)
+
+## Stack
+Cloudflare Workers · Hono · Workers AI · GitHub API
